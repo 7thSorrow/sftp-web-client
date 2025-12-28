@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SFTP Web Client</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div id="connectionForm" class="connection-panel">
+      <h1>SFTP Connection</h1>
+      <form id="connectForm">
+        <input type="text" id="host" placeholder="Host (IP or domain)" required>
+        <input type="number" id="port" placeholder="Port (default: 22)" value="22">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Connect</button>
+      </form>
+      <div id="error" class="error"></div>
+    </div>
+
+    <div id="fileExplorer" class="file-explorer hidden">
+      <div class="header">
+        <h2>SFTP File Explorer</h2>
+        <button id="disconnectBtn" class="disconnect-btn">Disconnect</button>
+      </div>
+      
+      <div class="path-bar">
+        <span id="currentPath">/</span>
+        <button id="goUpBtn" class="nav-btn">↑ Parent Directory</button>
+      </div>
+
+      <div class="upload-section">
+        <input type="file" id="fileInput" multiple>
+        <button id="uploadBtn">Upload Selected Files</button>
+      </div>
+
+      <div class="file-list" id="fileList">
+        <div class="loading">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

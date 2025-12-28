@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  sftp-client:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
